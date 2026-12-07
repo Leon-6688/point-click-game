@@ -1,0 +1,278 @@
+/* The Last Light of Gull Rock — the page around the canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14101c;
+  height: 100%;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#stage {
+  position: relative;
+  /* Keep the 16:9 frame whatever the window: letterbox, never stretch. */
+  width: min(1280px, 100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #232038;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden { display: none !important; }
+
+/* Scene title, top left. */
+#scene-title {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: #ffe9b0;
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* The storm clock, top right. */
+#storm {
+  position: absolute;
+  top: 12px;
+  right: 118px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 16, 10, 0.75);
+  border: 1px solid rgba(255, 210, 120, 0.4);
+  border-radius: 20px;
+  padding: 6px 12px;
+  color: #ffe9b0;
+  font-size: 14px;
+}
+
+#storm-track {
+  width: 130px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#storm-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #7ab8e8, #e2574c);
+  border-radius: 4px;
+}
+
+#storm.urgent #storm-time { color: #ff8a7a; font-weight: bold; }
+#storm-time { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+
+#mute {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(20, 16, 10, 0.75);
+  border: 1px solid rgba(255, 210, 120, 0.4);
+  color: #ffe9b0;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Wren's spoken thoughts, above the satchel. */
+#narration {
+  position: absolute;
+  left: 50%;
+  bottom: 108px;
+  transform: translateX(-50%);
+  max-width: 860px;
+  background: rgba(20, 16, 10, 0.88);
+  border: 1px solid rgba(255, 210, 120, 0.55);
+  border-radius: 10px;
+  color: #f4e3c2;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.45;
+  padding: 10px 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+#holding {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  color: #ffe9b0;
+  font-size: 14px;
+  font-style: italic;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+/* The dialogue box. */
+#dialogue {
+  position: absolute;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  width: 820px;
+  max-width: 92%;
+  background: linear-gradient(180deg, rgba(30, 24, 16, 0.96), rgba(20, 16, 10, 0.96));
+  border: 1px solid #d9a441;
+  border-radius: 12px;
+  padding: 16px 22px 12px;
+  color: #f4e3c2;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+#speaker {
+  color: #ffd278;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+#dialogue-line {
+  font-size: 19px;
+  line-height: 1.5;
+  min-height: 56px;
+}
+
+#dialogue-hint {
+  text-align: right;
+  font-size: 13px;
+  font-style: italic;
+  color: #c9b48a;
+  margin-top: 4px;
+}
+
+/* The satchel: the inventory strip along the bottom. */
+#satchel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(20, 16, 10, 0), rgba(20, 16, 10, 0.92) 45%);
+  padding-top: 8px;
+}
+
+.slot {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 210, 120, 0.35);
+  background: rgba(40, 32, 20, 0.9);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.slot svg { width: 100%; height: 100%; display: block; }
+.slot span { display: none; }
+
+.slot em {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d9a441;
+  color: #241a08;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+}
+
+.slot.selected {
+  border-color: #ffd278;
+  box-shadow: 0 0 0 2px #ffd278, 0 0 18px rgba(255, 210, 120, 0.7);
+  transform: translateY(-4px);
+}
+
+.slot.empty {
+  border-style: dashed;
+  border-color: rgba(255, 210, 120, 0.14);
+  background: rgba(40, 32, 20, 0.35);
+  cursor: default;
+}
+
+/* Full-stage overlays: title, win, lose. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 10, 20, 0.72);
+  z-index: 10;
+}
+
+.panel {
+  width: 640px;
+  max-width: 88%;
+  background: linear-gradient(180deg, #2e2620, #1d1712);
+  border: 1px solid #d9a441;
+  border-radius: 16px;
+  padding: 34px 44px;
+  text-align: center;
+  color: #f4e3c2;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  font-size: 44px;
+  line-height: 1.1;
+  color: #ffd278;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.panel p { font-size: 18px; line-height: 1.55; margin: 12px 0; }
+.panel .tagline { font-style: italic; color: #c9b48a; }
+.panel .howto { font-size: 15px; color: #d8c9a8; }
+
+.panel button {
+  margin-top: 14px;
+  font-family: inherit;
+  font-size: 20px;
+  color: #241a08;
+  background: linear-gradient(180deg, #ffd278, #d9a441);
+  border: none;
+  border-radius: 30px;
+  padding: 12px 34px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.panel button:hover { filter: brightness(1.08); }
+
+#win-time { color: #ffd278; font-style: italic; }

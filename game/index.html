@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light of Gull Rock — a point and click game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="scene-title">The Keeper&rsquo;s Cottage</div>
+
+  <div id="storm" title="The ship draws closer as the storm runs down">
+    <span id="storm-label">🚢 The ship draws closer</span>
+    <div id="storm-track"><div id="storm-fill"></div></div>
+    <span id="storm-time">8:00</span>
+  </div>
+  <button id="mute" type="button">🔊 Sound on</button>
+
+  <div id="narration" class="hidden"></div>
+  <div id="holding" class="hidden"></div>
+
+  <div id="dialogue" class="hidden">
+    <div id="speaker"></div>
+    <div id="dialogue-line"></div>
+    <div id="dialogue-hint"></div>
+  </div>
+
+  <div id="satchel" aria-label="Satchel"></div>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>The Last Light<br>of Gull Rock</h1>
+      <p class="tagline">A point and click tale of one stormy night.</p>
+      <p>The lighthouse lamp has gone dark, and a ship is beating in with the
+      storm. You are Wren, the keeper&rsquo;s apprentice. Find the matches, the
+      brass key and the oil &mdash; and light the lamp before the ship reaches
+      the rocks.</p>
+      <p class="howto">🖱️ Click to walk &middot; click a glowing thing to use it
+      &middot; click an item in your satchel, then click something to use it on
+      &middot; <b>1&ndash;4</b> pick an item &middot; <b>Esc</b> put it away
+      &middot; <b>M</b> mute</p>
+      <button id="start-button" type="button">Begin the night</button>
+    </div>
+  </div>
+
+  <div id="win-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>The Light Burns Again</h1>
+      <p>The lamp climbs the glass and spills out over the sea. Out on the
+      water, the ship turns away from the rocks and makes for the harbour
+      lights.</p>
+      <p id="win-time"></p>
+      <p class="tagline">Old Maren is waiting by the fire. Dawn is coming.</p>
+      <button id="again-button" type="button">Play again</button>
+    </div>
+  </div>
+
+  <div id="lose-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>The Rocks</h1>
+      <p>The ship strikes the rocks as the storm swallows the last of its
+      lights. Somewhere out there, the sea keeps what it takes.</p>
+      <p class="tagline">The night can be played again. The lamp is waiting.</p>
+      <button id="retry-button" type="button">Try the night again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
